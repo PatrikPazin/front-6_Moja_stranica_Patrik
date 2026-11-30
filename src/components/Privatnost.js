@@ -18,12 +18,12 @@ function Privatnost() {
         Voditelj obrade je GeoPiket d.o.o. za geodetske usluge, {kontakt.adresa}, OIB: {kontakt.oib}.
         Za sva pitanja o zaštiti podataka možete nam se javiti na <a href={`mailto:${kontakt.email}`}>{kontakt.email}</a>.
       </p>
-      <p>Ova stranica je školski projekt za završni ispit. Tvrtka i kontakt podaci su primjeri, a usluge se ne prodaju.</p>
+      <p>Ova stranica je školski projekt za završni ispit. Tvrtka i kontaktni podaci su primjeri, a usluge se ne prodaju.</p>
 
       <h2 className="h4 mt-4">2. Koje podatke prikupljamo i zašto</h2>
       <ul>
         <li>
-          <strong>Obrazac „Kontaktirajte nas”:</strong> ime i prezime, e-mail adresa, kontakt telefon (neobavezno), opis upita te datum i
+          <strong>Obrazac „Kontaktirajte nas”:</strong> ime i prezime, e-mail adresa, kontaktni telefon (neobavezno), opis upita te datum i
           vrijeme primitka. Koristimo ih samo da odgovorimo na upit i pripremimo ponudu. Pravna osnova: radnje na vaš zahtjev prije
           sklapanja ugovora (čl. 6. st. 1. t. b GDPR-a).
         </li>

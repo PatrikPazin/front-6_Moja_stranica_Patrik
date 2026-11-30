@@ -109,7 +109,7 @@ function Kontakt() {
             </div>
             <div className="mb-3">
               <label htmlFor="kontakt-telefon" className="form-label" style={{ fontSize: "1.5rem" }}>
-                Kontakt telefon <span className="text-secondary" style={{ fontSize: "1rem" }}>(neobavezno)</span>
+                Kontaktni telefon <span className="text-secondary" style={{ fontSize: "1rem" }}>(neobavezno)</span>
               </label>
               <input id="kontakt-telefon" type="tel" autoComplete="tel"
                 className={`form-control${greske.telefon ? " is-invalid" : ""}`}
@@ -117,8 +117,8 @@ function Kontakt() {
                 value={telefon} onChange={e => { setTelefon(e.target.value); uskladi("telefon", e.target.value); }} />
               {greske.telefon && <div id="kontakt-telefon-greska" className="invalid-feedback">{greske.telefon}</div>}
             </div>
-            {stanje === "ok" && <div className="alert alert-success" role="status">Vaš upit uspješno je zaprimljen</div>}
-            {stanje === "greska" && <div className="alert alert-danger" role="alert">Niste pravilno ispunili podatke. Molim pokušajte ponovo</div>}
+            {stanje === "ok" && <div className="alert alert-success" role="status">Vaš upit uspješno je zaprimljen.</div>}
+            {stanje === "greska" && <div className="alert alert-danger" role="alert">Niste pravilno ispunili podatke. Molimo, pokušajte ponovno.</div>}
             {stanje === "greska-posluzitelj" && <div className="alert alert-danger" role="alert">{poruka}</div>}
             <p className="text-black">
               Podatke koristimo samo da odgovorimo na vaš upit. Više u <Link to="/privatnost" className="text-black" target="_blank" rel="noopener">Izjavi o privatnosti<span className="visually-hidden"> (otvara se u novoj kartici)</span></Link>.
