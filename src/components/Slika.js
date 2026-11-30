@@ -6,7 +6,9 @@ import { useState } from 'react';
 function Slika({ src, alt = "", ...ostalo }) {
   const [neuspjela, setNeuspjela] = useState(null); // pamti adresu koja nije uspjela
   if (!src || neuspjela === src) return null;
-  return <img src={src} alt={alt} onError={() => setNeuspjela(src)} {...ostalo} />;
+  // putanje iz public mape ("/images/...") dobivaju ispred podmapu iz "homepage" (package.json)
+  const adresa = src.startsWith("/") ? process.env.PUBLIC_URL + src : src;
+  return <img src={adresa} alt={alt} onError={() => setNeuspjela(src)} {...ostalo} />;
 }
 
 export default Slika;

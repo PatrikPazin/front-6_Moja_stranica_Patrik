@@ -41,7 +41,7 @@ function App() {
   const glavniRef = useRef(null);
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/pa3k64">
       <a className="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
       <PromjenaStranice glavniRef={glavniRef} />
       <Header />
