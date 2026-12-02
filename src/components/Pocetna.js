@@ -18,11 +18,11 @@ const GRUPE = [
 const SEKCIJE = GRUPE.flat();
 
 const SEKCIJSKI_LINKOVI = linkovi.filter(l => l.sekcija);
-function SekcijskaTraka() {
+function SekcijskaTraka({ izostavi = [] }) {
   return (
     <nav className="navbar sekcija-traka" aria-label="Izbornik sekcija">
       <div className="nav justify-content-center w-100">
-        {SEKCIJSKI_LINKOVI.map(l => <NavStavka key={l.to} l={l} />)}
+        {SEKCIJSKI_LINKOVI.filter(l => !izostavi.includes(l.sekcija)).map(l => <NavStavka key={l.to} l={l} />)}
       </div>
     </nav>
   );
@@ -75,7 +75,7 @@ function Pocetna() {
       <h1 className="visually-hidden">GeoPiket d.o.o. za geodetske usluge</h1>
       {GRUPE.map((grupa, i) => (
         <div key={grupa[0].id}>
-          {i > 0 && <SekcijskaTraka />}
+          {i > 0 && <SekcijskaTraka izostavi={grupa.slice(1).map(s => s.id)} />}
           <div className={grupa.length > 1 ? "sekcije-uz-sebe" : undefined}>
             {grupa.map(({ id, Komponenta }) => (
               <div key={id} id={id} className="sekcija"><Komponenta /></div>
