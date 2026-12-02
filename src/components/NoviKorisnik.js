@@ -3,15 +3,12 @@ import { Link } from 'react-router-dom';
 import { registriraj } from '../korisnici';
 import { Eye, EyeSlash, ExclamationTriangleFill } from 'react-bootstrap-icons';
 
-// Provjera e-pošte: dovoljno je nešto@nešto.nešto (adresa ne mora postojati)
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Upozorenje kad lozinka nema veliko slovo ili brojku
 const PORUKA_LOZINKA = "Lozinka mora sadržavati veliko slovo i znamenku. Molimo pokušajte ponovno.";
 
 const obavezno = poruka => v => (v.trim() ? "" : poruka);
 
-// Provjere po poljima (v = vrijednost polja, sve = sva polja); prazan string = u redu
 const provjere = {
   ime: obavezno("Upišite ime."),
   prezime: obavezno("Upišite prezime."),
@@ -48,9 +45,8 @@ function NoviKorisnik() {
   const [dotaknuto, setDotaknuto] = useState({});
   const [uspjeh, setUspjeh] = useState(false);
   const [greskaBaze, setGreskaBaze] = useState("");
-  const [prikaz, setPrikaz] = useState({}); // koja su polja lozinke prikazana kao običan tekst
+  const [prikaz, setPrikaz] = useState({});
 
-  // provjera polja kad ga korisnik napusti, a nakon toga i dok tipka
   const promjena = polje => e => {
     const v = e.target.value;
     const nove = { ...vrijednosti, [polje]: v };
@@ -58,7 +54,6 @@ function NoviKorisnik() {
     setPogreske(p => {
       const n = { ...p };
       if (dotaknuto[polje]) n[polje] = provjere[polje](v, nove);
-      // promjena lozinke odmah ponovno provjerava i "ponovi lozinku"
       if (polje === "lozinka" && dotaknuto.lozinka2) n.lozinka2 = provjere.lozinka2(nove.lozinka2, nove);
       return n;
     });
@@ -78,7 +73,6 @@ function NoviKorisnik() {
       document.getElementById(prvo)?.focus();
       return;
     }
-    // spremanje u privremenu bazu (korisnici.js, najviše 10 korisnika)
     const rez = await registriraj(vrijednosti);
     if (rez.ok) { setGreskaBaze(""); setUspjeh(true); }
     else setGreskaBaze(rez.greska);
@@ -86,7 +80,6 @@ function NoviKorisnik() {
 
   const prikazi = (id, da) => setPrikaz(p => (!!p[id] === da ? p : { ...p, [id]: da }));
 
-  // polje je otključano tek kad su sva prethodna polja ispravno ispunjena
   const otkljucano = id => {
     const i = redoslijed.indexOf(id);
     return redoslijed.slice(0, i).every(k => !provjere[k](vrijednosti[k], vrijednosti));
@@ -94,7 +87,6 @@ function NoviKorisnik() {
 
   const sviIspravni = redoslijed.every(k => !provjere[k](vrijednosti[k], vrijednosti));
 
-  // jedno polje obrasca (labela, input, simbol upozorenja s tekstom na hover, poruka o grešci)
   const polje = (id, labela, { tip = "text", autoComplete, pomoc, podnaslov, razred = "mb-3" } = {}) => {
     const jeLozinka = tip === "password";
     const vidljiva = jeLozinka && prikaz[id];
@@ -134,7 +126,6 @@ function NoviKorisnik() {
           {input}
           <button
             type="button" className="btn gumb-oko"
-            // lozinka je vidljiva samo dok se gumb drži pritisnut (miš, dodir ili tipkovnica)
             onPointerDown={() => prikazi(id, true)}
             onPointerUp={() => prikazi(id, false)}
             onPointerLeave={() => prikazi(id, false)}
@@ -152,7 +143,6 @@ function NoviKorisnik() {
         </div>
       ) : input}
       {pomoc && <div id={`${id}-pomoc`} className="form-text text-black">{pomoc}</div>}
-      {/* točna poruka ostaje dostupna čitaču zaslona */}
       {greska && <div id={`${id}-greska`} className="visually-hidden">{greska}</div>}
     </div>
     );
@@ -184,7 +174,6 @@ function NoviKorisnik() {
             {polje("mjesto", "Poštanski broj i grad", { autoComplete: "off", pomoc: "Npr. 10000 Zagreb" })}
             {polje("email", "E-mail adresa", { tip: "email", autoComplete: "email" })}
 
-            {/* lozinke jedna ispod druge */}
             {polje("lozinka", "Lozinka", {
               tip: "password", autoComplete: "off",
               pomoc: "Lozinka mora sadržavati najmanje 6 znakova, uključujući jedno veliko slovo i jednu znamenku.",
@@ -193,7 +182,6 @@ function NoviKorisnik() {
 
             {greskaBaze && <div className="alert alert-danger" role="alert">{greskaBaze}</div>}
 
-            {/* dok nisu ispunjena sva polja: bez hover efekta, a na hover/fokus se prikaže oblačić upozorenja */}
             <span className="gumb-omot">
               <button
                 type="submit"

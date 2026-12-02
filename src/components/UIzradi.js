@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 
-// Privremena stranica na koju vode ikone društvenih mreža
 function UIzradi() {
   return (
     <section className="container py-5">

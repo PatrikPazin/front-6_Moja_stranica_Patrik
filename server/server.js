@@ -1,27 +1,19 @@
-// Mali poslužitelj za upite s obrasca "Kontaktirajte nas" (bez dodatnih paketa, samo Node.js).
-// Pokretanje: npm run server   (uz njega u drugom terminalu: npm start)
-// Svaki upit se dopisuje u datoteku podaci/upiti.json.
-//
-// E-POŠTA: nakon spremanja upit se šalje i na tvoju adresu preko servisa Resend (resend.com).
-// Postavke su u datoteci .env (vidi .env.example). Bez ključa (RESEND_API_KEY) upit se samo sprema u datoteku.
-// Datoteka podaci/upiti.json ostaje kao sigurnosna kopija.
-
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const { Resend } = require("resend");
 
-try { process.loadEnvFile(path.join(__dirname, "..", ".env")); } catch { /* .env još ne postoji: e-pošta je isključena */ }
+try { process.loadEnvFile(path.join(__dirname, "..", ".env")); } catch {  }
 const KLJUC = process.env.RESEND_API_KEY;
-const ADRESA_ZA_UPITE = process.env.UPIT_EMAIL_NA;                       // kamo stižu upiti (tvoja adresa)
-const POSILJATELJ = process.env.UPIT_EMAIL_OD || "Upiti sa stranice <onboarding@resend.dev>"; // za probu; za pravu stranicu adresa s tvoje domene
+const ADRESA_ZA_UPITE = process.env.UPIT_EMAIL_NA;
+const POSILJATELJ = process.env.UPIT_EMAIL_OD || "Upiti sa stranice <onboarding@resend.dev>";
 const resend = KLJUC && ADRESA_ZA_UPITE ? new Resend(KLJUC) : null;
 
 const PORT = process.env.PORT || 5000;
 const MAPA = path.join(__dirname, "..", "podaci");
 const DATOTEKA = path.join(MAPA, "upiti.json");
-const MAX_TIJELO = 20 * 1024; // 20 KB
-const MAX_UPITA_PO_MINUTI = 5; // po IP adresi
+const MAX_TIJELO = 20 * 1024;
+const MAX_UPITA_PO_MINUTI = 5;
 
 const IZGLED_ADRESE = /^[^\s@\u0080-\uFFFF]+@[^\s@.\u0080-\uFFFF]+(\.[^\s@.\u0080-\uFFFF]+)*\.[A-Za-z]{2,}$/;
 
@@ -34,7 +26,6 @@ function procitaj() {
   }
 }
 
-// Zapisi se redaju jedan za drugim, da se dva istodobna upita ne prepišu
 let red = Promise.resolve();
 function spremi(upit) {
   red = red.then(() => {
@@ -48,7 +39,7 @@ function spremi(upit) {
   return red;
 }
 
-const pokusaji = new Map(); // ip -> vremena zadnjih upita
+const pokusaji = new Map();
 function previseUpita(ip) {
   const sad = Date.now();
   const nedavni = (pokusaji.get(ip) || []).filter(t => sad - t < 60000);
@@ -69,7 +60,6 @@ function provjeri(p) {
   return { upit: { ime, email, telefon, opis } };
 }
 
-// Šalje upit na našu adresu. "reply-to" je adresa posjetitelja, pa odgovor ide izravno njemu.
 async function posaljiEmail(u) {
   if (!resend) { console.log("E-pošta isključena (nema RESEND_API_KEY ili UPIT_EMAIL_NA u .env). Upit je samo spremljen."); return false; }
   const bezRedaka = t => t.replace(/[\r\n]+/g, " ");
@@ -115,7 +105,6 @@ const server = http.createServer((req, res) => {
     const upit = { primljeno: new Date().toISOString(), ...rez.upit };
     try {
       await spremi(upit);
-      // upit je spremljen; ako e-pošta zakaže, posjetitelj ipak dobije potvrdu (upit nije izgubljen)
       const poslano = await posaljiEmail(upit).catch(e => { console.error("Slanje e-pošte nije uspjelo:", e); return false; });
       odgovori(res, 201, { ok: true, email: poslano });
     } catch (e) {

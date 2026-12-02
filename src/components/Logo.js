@@ -1,11 +1,8 @@
-// Logo tvrtke: izmjerna markica + naziv "GeoPiket"
 function Logo() {
   return (
     <svg viewBox="0 0 300 160" role="img" aria-labelledby="logo-naslov" className="logo-svg">
       <title id="logo-naslov">GeoPiket d.o.o. za geodetske usluge</title>
 
-      {/* geodetska izmjerna markica (pogled odozgo): vanjska kružnica, jedna unutarnja kružnica
-          i križ u sredini koji ide do vanjskog ruba */}
       <circle cx="60" cy="80" r="46" fill="#dc3545" stroke="#000" strokeWidth="4" />
       <circle cx="60" cy="80" r="26" fill="#fff" stroke="#000" strokeWidth="3" />
       <g stroke="#000" strokeWidth="3.5" strokeLinecap="butt">
@@ -13,7 +10,6 @@ function Logo() {
         <line x1="60" y1="34" x2="60" y2="126" />
       </g>
 
-      {/* naziv */}
       <text x="128" y="78" fontSize="34" fontWeight="800" fontFamily="Arial, Helvetica, sans-serif" textLength="165" lengthAdjust="spacingAndGlyphs">
         <tspan fill="#000">Geo</tspan><tspan fill="#dc3545">Piket</tspan>
       </text>

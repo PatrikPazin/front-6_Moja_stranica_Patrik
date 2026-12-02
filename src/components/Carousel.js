@@ -3,34 +3,28 @@ import { Link } from 'react-router-dom';
 import bootstrap from 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import { carouselKartice } from '../data';
 
-// Carousel "Izdvojene usluge" (nalazi se u headeru, umjesto prijašnje slike)
+const PO_SLIDEU = 1;
+const U_CAROUSELU = carouselKartice;
 
-const PO_SLIDEU = 1; // broj kartica koje se vide odjednom u carouselu (1, 2, 3, 4 ili 6)
-const U_CAROUSELU = carouselKartice; // vlastiti sadržaj carousela (data.js)
-
-// [1,2,3,4,5,6,7,8] -> [[1,2,3,4],[5,6,7,8]]
 function grupiraj(niz, velicina) {
   const grupe = [];
   for (let i = 0; i < niz.length; i += velicina) grupe.push(niz.slice(i, i + velicina));
   return grupe;
 }
 
-const RUB_SIRINA = "3.75%"; // širina strelica uz lijevi/desni rub carousela
-const AUTO_INTERVAL = 10000; // automatska vrtnja: ms između slajdova
+const RUB_SIRINA = "3.75%";
+const AUTO_INTERVAL = 10000;
 
 function Carousel() {
   const slideovi = grupiraj(U_CAROUSELU, PO_SLIDEU);
   const carouselRef = useRef(null);
 
-  // Automatska vrtnja; ako u sustavu ima uključeno "smanji pokrete"
-  // (prefers-reduced-motion), ne kreće sama.
   const [vrti] = useState(
     () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
   const vrtiRef = useRef(vrti);
   vrtiRef.current = vrti;
 
-  // Vrtnju upravljamo sami (bez data-bs-ride)
   const instanca = () =>
     bootstrap.Carousel.getOrCreateInstance(carouselRef.current, {
       ride: false, pause: false, interval: AUTO_INTERVAL,
@@ -42,12 +36,9 @@ function Carousel() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vrti]);
 
-  // Dok je miš ili fokus na carouselu, vrtnja miruje; kad ode, nastavlja se (ako nije pauzirana)
   const pauzirajPrivremeno = () => instanca().pause();
   const nastavi = () => { if (vrtiRef.current) instanca().cycle(); };
 
-  // Široka strelica uz rub carousela: klik prelazi na prethodni/sljedeći slajd.
-  // Na dodirnim ekranima je skrivena (u CSS-u), tamo radi povlačenje prstom.
   const zona = (smjer, strana, znak, naziv) => (
     <button
       type="button"
@@ -72,8 +63,6 @@ function Carousel() {
       >
       {zona("prev", "start", "‹", "Prethodna usluga")}
       {zona("next", "end", "›", "Sljedeća usluga")}
-      {/* Nevidljivi "mjerač": svi tekstovi jedan na drugom, pa je visina = visina najvišeg teksta.
-          Pravi carousel leži preko njega i ima istu visinu na svim slajdovima. */}
       <div className="carousel-mjerilo" aria-hidden="true">
         {U_CAROUSELU.map(u => (
           <div key={u.naslov} className="carousel-link rounded h4 mb-0">
@@ -95,7 +84,6 @@ function Carousel() {
               <div className="row g-3">
                 {grupa.map(u => (
                   <div key={u.naslov} className={PO_SLIDEU === 1 ? "col-12" : `col-12 col-md-6 col-lg-${12 / PO_SLIDEU}`}>
-                    {/* tekst umjesto slike; klik vodi na stranicu s detaljima */}
                     <Link to={u.to} className="carousel-link rounded h4 mb-0">
                       <span className="carousel-tekst">{u.naslov}</span>
                     </Link>

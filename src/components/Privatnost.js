@@ -1,12 +1,6 @@
 import { Link } from 'react-router-dom';
 import { kontakt } from '../data';
 
-// Izjava o privatnosti (obavijest o obradi osobnih podataka prema GDPR-u, čl. 13.).
-// Ovo je školski projekt (završni ispit). Za pravu stranicu tekst neka pregleda stručna osoba,
-// a umjesto napomena o projektu treba upisati stvarne podatke (OIB, pružatelj smještaja stranice).
-// Registracija je skrivena iz izbornika, pa je dio o korisničkim računima u komentarima.
-// Ako se prijava vrati (data.js), vrati i te dijelove.
-
 function Privatnost() {
   return (
     <section className="container py-5 privatnost">
@@ -35,8 +29,6 @@ function Privatnost() {
           Ne zapisuje je uz upit. Pravna osnova: legitimni interes za zaštitu od zlouporabe (čl. 6. st. 1. t. f).
         </li>
       </ul>
-      {/* Za povratak prijave dodati u popis:
-          Registracija korisničkog računa: ime, prezime, adresa, e-mail i lozinka (čuva se samo kao hash). */}
       <p>Podatke ne prodajemo i ne koristimo za automatizirano odlučivanje ni za oglašavanje.</p>
 
       <h2 className="h4 mt-4">3. Kamo upit ide i koliko ga čuvamo</h2>

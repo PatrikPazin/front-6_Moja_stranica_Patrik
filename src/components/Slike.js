@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { slike } from '../data';
 
-// Ako je link vanjski (http...), otvori običan <a>, inače Link unutar stranice
 function KljucnaRijec({ link }) {
   if (!link) return null;
   const vanjski = /^https?:\/\//.test(link.to);
@@ -32,7 +31,6 @@ function Slike() {
                 <p className="card-text small mb-0">
                   {s.opis} <KljucnaRijec link={s.link} />
                 </p>
-                {/* izvor slike: crn tekst, ista veličina kao izvor u blogu (14px) */}
                 {s.izvor && <p className="text-black mb-0 mt-1" style={{ fontSize: "0.875rem" }}>{s.izvor}</p>}
               </div>
             </article>

@@ -2,10 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { posaljiUpit } from '../upit';
 
-// Valjana e-mail adresa: dio@domena.tld (mora imati @, domenu s točkom i oznaku od najmanje 2 slova)
 const IZGLED_ADRESE = /^[^\s@\u0080-\uFFFF]+@[^\s@.\u0080-\uFFFF]+(\.[^\s@.\u0080-\uFFFF]+)*\.[A-Za-z]{2,}$/;
 
-// Česte pogreške u tipkanju poznatih davatelja e-pošte (npr. gmial.com) hvatamo posebno
 const POZNATI = ["gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "icloud.com", "live.com", "proton.me", "protonmail.com"];
 const POGRESNI = {
   "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gamil.com": "gmail.com", "gmail.co": "gmail.com", "gmail.hr": "gmail.com", "gmil.com": "gmail.com",
@@ -25,7 +23,6 @@ export function provjeriEmail(unos) {
   return "";
 }
 
-// Telefon je neobavezan; ako je upisan, dopuštamo brojke, razmake, +, -, ( ) i /
 function provjeriTelefon(unos) {
   const t = unos.trim();
   if (!t) return "";
@@ -39,10 +36,9 @@ function Kontakt() {
   const [email, setEmail] = useState("");
   const [telefon, setTelefon] = useState("");
   const [greske, setGreske] = useState({});
-  const [stanje, setStanje] = useState(null); // null | "ok" | "greska" | "greska-posluzitelj"
+  const [stanje, setStanje] = useState(null);
   const [poruka, setPoruka] = useState("");
 
-  // Dok korisnik tipka: čim je polje s prikazanom pogreškom ispravno, pogreška nestaje
   const provjere = {
     ime: v => (v.trim() ? "" : "Upišite ime i prezime."),
     opis: v => (v.trim() ? "" : "Upišite kratak opis upita."),
@@ -50,7 +46,7 @@ function Kontakt() {
     telefon: provjeriTelefon,
   };
   const uskladi = (polje, vrijednost) => {
-    setStanje(null); // poruka nestaje čim korisnik nastavi ispunjavati
+    setStanje(null);
     setGreske(g => (g[polje] && !provjere[polje](vrijednost) ? { ...g, [polje]: undefined } : g));
   };
 

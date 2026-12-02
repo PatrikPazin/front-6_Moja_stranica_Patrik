@@ -5,27 +5,25 @@ import { linkovi, kontakt } from '../data';
 import { Telephone, Phone, Envelope } from 'react-bootstrap-icons';
 import Logo from './Logo';
 import NavStavka from './NavStavka';
-// import Carousel from './Carousel'; // odkomentiraj za povratak carousela
 
 function Header() {
   const ime = useImePrijavljenog();
   const prijavljen = ime !== null;
   const navigate = useNavigate();
-  const [otvoren, setOtvoren] = useState(false); // hamburger izbornik (samo na mobitelu)
+  const [otvoren, setOtvoren] = useState(false);
   const zatvori = () => setOtvoren(false);
   const redRef = useRef(null);
   const mjeraRef = useRef(null);
-  const [nacin, setNacin] = useState("red"); // "red" | "ispod" | "hamburger"
+  const [nacin, setNacin] = useState("red");
 
-  // odabir načina prikaza prema stvarnoj širini: sve u jednom redu, izbornik ispod loga ili hamburger
   useLayoutEffect(() => {
     const izracunaj = () => {
       const red = redRef.current, mjera = mjeraRef.current;
       if (!red || !mjera) return;
       const spremnik = red.parentElement, st = getComputedStyle(spremnik);
-      const sirina = spremnik.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight); // bez bočnih margina
+      const sirina = spremnik.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
       const izb = mjera.scrollWidth;
-      const logo = 320, razmak = 16; // logo je najviše 20rem
+      const logo = 320, razmak = 16;
       setNacin(sirina >= logo + razmak + izb ? "red" : sirina >= izb ? "ispod" : "hamburger");
     };
     izracunaj();
@@ -33,7 +31,6 @@ function Header() {
     ro.observe(document.documentElement);
     return () => ro.disconnect();
   }, [ime]);
-  // kad je korisnik prijavljen, nestaju kartice Login i Novi korisnik, a pojavljuje se Logout
   const prikazani = prijavljen ? linkovi.filter(l => l.to !== "/login" && l.to !== "/novi-korisnik") : linkovi;
   const stavke = zatvoriFn => (
     <>
@@ -50,7 +47,6 @@ function Header() {
   return (
     <header>
       <nav className="navbar" aria-label="Glavni izbornik">
-        {/* prvi red: telefoni i e-mail jedno do drugog, u sredini */}
         <address className="header-kontakt text-black">
           <span><Telephone aria-hidden="true" className="me-2" />tel: {kontakt.tel}</span>
           <span><Phone aria-hidden="true" className="me-2" />mob: {kontakt.mob}</span>
@@ -58,7 +54,6 @@ function Header() {
           <span>OIB: {kontakt.oib}</span>
         </address>
         <div className="container pt-3">
-          {/* logo + izbornik: red -> izbornik ispod loga -> hamburger, ovisno o raspoloživoj širini */}
           <div ref={redRef} className={"header-red header-" + nacin}>
             <Link to="/" className="header-logo podnozje-slika logo-okvir" aria-label="GeoPiket – početna stranica">
               <Logo />
@@ -79,7 +74,6 @@ function Header() {
               </div>
             )}
           </div>
-          {/* nevidljiva kopija izbornika u jednom redu: služi samo za mjerenje potrebne širine */}
           <div ref={mjeraRef} className="nav izbornik izbornik-mjera" aria-hidden="true">
             {prikazani.map(l => <span key={l.to} className="nav-link">{l.naziv}</span>)}
             {prijavljen && <span className="nav-link nav-logout"><span style={{ fontSize: ".8em" }}>Dobro došli, {ime}.</span> Odjava</span>}
@@ -87,14 +81,6 @@ function Header() {
         </div>
       </nav>
 
-      {/* CAROUSEL JE PRIVREMENO UKLONJEN. Za vraćanje: odkomentiraj import na vrhu datoteke
-          i ovaj blok (ukloni oznake komentara oko njega).
-      <div className="carousel-pojas">
-        <div className="container carousel-zona">
-          <Carousel />
-        </div>
-      </div>
-      */}
     </header>
   );
 }

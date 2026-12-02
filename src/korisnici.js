@@ -1,7 +1,3 @@
-// PRIVREMENA "baza" korisnika: sprema se u localStorage preglednika (samo na ovom računalu).
-// Služi samo za školski projekt. Kad se napravi pravi poslužitelj, zamijeni ove funkcije.
-// Lozinke se ne spremaju kao običan tekst, nego kao SHA-256 hash sa soli.
-
 import { useSyncExternalStore } from 'react';
 
 export const MAX_KORISNIKA = 10;
@@ -30,7 +26,6 @@ async function hash(lozinka, sol) {
 
 const normaliziraj = email => email.trim().toLowerCase();
 
-// Vraća { ok: true } ili { ok: false, greska: "tekst" }
 export async function registriraj({ ime, prezime, ulica, mjesto, email, lozinka }) {
   try {
     const popis = ucitajKorisnike();
@@ -52,7 +47,6 @@ export async function registriraj({ ime, prezime, ulica, mjesto, email, lozinka 
   }
 }
 
-// Vraća { ok: true, korisnik } ili { ok: false, greska }
 export async function prijavi(email, lozinka) {
   try {
     const korisnik = ucitajKorisnike().find(k => k.email === normaliziraj(email));
@@ -78,13 +72,10 @@ export function odjavi() {
   javiPromjenu();
 }
 
-// Obavijest ostalim dijelovima stranice (npr. izborniku) da se stanje prijave promijenilo
 const slusatelji = new Set();
 function javiPromjenu() { slusatelji.forEach(f => f()); }
 function pretplati(f) { slusatelji.add(f); return () => slusatelji.delete(f); }
 
-// React hook: ime prijavljenog korisnika ili null ako nitko nije prijavljen
-// (osvježava se čim se netko prijavi ili odjavi)
 export function useImePrijavljenog() {
   return useSyncExternalStore(pretplati, () => prijavljeniKorisnik()?.ime ?? null);
 }

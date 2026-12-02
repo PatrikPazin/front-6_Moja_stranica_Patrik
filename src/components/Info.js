@@ -1,8 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { carouselKartice } from '../data';
 
-// Privremena stranica na koju vode kartice iz carousela.
-// Kasnije za svaku karticu napravimo pravi sadržaj.
 function Info() {
   const { slug } = useParams();
   const kartica = carouselKartice.find(k => k.to === `/info/${slug}`);

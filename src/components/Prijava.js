@@ -16,7 +16,7 @@ function Prijava() {
       return;
     }
     const rez = await prijavi(email, lozinka);
-    if (rez.ok) navigate("/"); // nakon uspješne prijave odmah na početnu stranicu
+    if (rez.ok) navigate("/");
     else setGreska(rez.greska);
   };
 

@@ -1,25 +1,16 @@
-// Svi sadržaji stranice na jednom mjestu. Zamijeni tekstove svojima.
-
 export const linkovi = [
   { naziv: "Početna", to: "/#pocetna", sekcija: "pocetna" },
   { naziv: "Postupak", to: "/#postupak", sekcija: "postupak" },
   { naziv: "Blog", to: "/#blog", sekcija: "blog" },
   { naziv: "O nama", to: "/#o-nama", sekcija: "o-nama" },
   { naziv: "Kontaktirajte nas", to: "/#kontakt", sekcija: "kontakt" },
-  // Privremeno skriveno iz izbornika (stranice /login i /novi-korisnik i dalje postoje). Odkomentiraj za povratak:
-  // { naziv: "Prijava", to: "/login" },
-  // { naziv: "Novi korisnik", to: "/novi-korisnik" },
 ];
 
-// Stranica "Slike". Svaka slika: src (npr. "/images/slika-1.jpg", iz public/images),
-// alt (opis slike), opis (tekst ispod slike) i po želji link (naziv = ključna riječ, to = kamo vodi).
-// Dok nema "src", prikazuje se prazan okvir. Zamijeni primjere svojima.
 export const slike = [
   { naslov: "Primjer slike 1", src: "", alt: "", opis: "Kratki opis uz sliku.", link: { naziv: "Postupak", to: "/postupak" } },
   { naslov: "Primjer slike 2", src: "", alt: "", opis: "Kratki opis uz sliku." },
 ];
 
-// Stranica "O nama". Primjer tekstova, zamijeni svojima.
 export const oNama = {
   uvod: "Geodetski ured s dugogodišnjim iskustvom. Naš cilj je da vam složen postupak objasnimo jednostavno, riješimo ga brzo i točno te da vam olakšamo rješavanje imovinskopravnih predmeta.",
   vrijednosti: [
@@ -29,29 +20,25 @@ export const oNama = {
   ],
 };
 
-// Primjer podataka, zamijeni svojima
 export const kontakt = {
   tel: "+385 52 123 456",
   mob: "+385 91 234 5678",
   email: "info@geopiket.hr",
   adresa: "Ulica primjera 1, 52000 Pazin",
-  oib: "00000000000 (primjer)", // izmišljeni broj za školski projekt
+  oib: "00000000000 (primjer)",
 };
 
-// Kartice u carouselu na stranici Usluge. "to" je adresa stranice na koju kartica vodi
-// (za sada prazna stranica "Sadržaj uskoro", vidi Info.js).
 export const carouselKartice = [
   { naslov: "Gradite kuću? Evo što vam je potrebno prije građevinskih radova.", to: "/info/gradevinska-dozvola" },
   { naslov: "Želite znati gdje su točno vaše međe ili ih želite ponovno označiti?", to: "/info/mede" },
   { naslov: "Imate postojeću kuću, zgradu ili pomoćni objekt koji nije ucrtan ili samo želite ažurirati podatke?", to: "/info/neucrtani-objekti" },
 ];
 
-// Svaka opcija: [naziv, čemu služi, što je potrebno (odvojeno sa "; ")]
 export const usluge = [
   {
     naslov: "Evidentiranje stvarnog stanja, parcelacija/spajanje čestica i drugo",
     opis: "Usklađivanje podataka u katastru i zemljišnoj knjizi sa stanjem na terenu.",
-    slika: "/images/main-1-web.jpg", // smanjena kopija (1200px) originala main-1.jpg
+    slika: "/images/main-1-web.jpg",
     slikaAlt: "Granični biljeg: kameni stup s natpisom Grenzpunkt i crveno-plava obojana cijev u jesenskom lišću",
     izvor: "Izvor slike: Pixabay (pixabay.com)",
     opcije: [
@@ -63,7 +50,7 @@ export const usluge = [
   {
     naslov: "Evidentiranje podataka o zgradama / ucrtavanje zgrada na katastarskim česticama",
     opis: "Imate neucrtanu kuću, zgradu ili pomoćni objekt ili želite ažurirati podatke o svojoj zgradi?",
-    slika: "/images/main-2-web.jpg", // smanjena kopija (900px) originala main-2.jpg
+    slika: "/images/main-2-web.jpg",
     slikaAlt: "Dječji crtež kuće drvenim bojicama: plavi krov, ljubičasti zidovi, žuti prozori i zelena vrata",
     izvor: "Izvor slike: Pixabay (pixabay.com)",
     opcije: [
@@ -75,7 +62,7 @@ export const usluge = [
   },
   {
     naslov: "Posebne geodetske podloge",
-    slika: "/images/main-3-web.jpg", // smanjena kopija (1200px) originala main-3.jpg
+    slika: "/images/main-3-web.jpg",
     slikaAlt: "Hrpa starih papirnatih zemljovida i planova gradova razbacanih po tamnoj podlozi",
     izvor: "Izvor slike: Pixabay (pixabay.com)",
     opcije: [
@@ -90,7 +77,7 @@ export const usluge = [
   {
     naslov: "Ostale usluge",
     opis: "Razne geodetske usluge koje nisu navedene u prethodnim kategorijama.",
-    slika: "/images/main-4-web.jpg", // smanjena kopija (1200px) originala main-4.jpg
+    slika: "/images/main-4-web.jpg",
     slikaAlt: "Dron s kamerom na popločenoj površini ispred živice",
     izvor: "Izvor slike: Pixabay (pixabay.com)",
     opcije: [
@@ -101,9 +88,7 @@ export const usluge = [
   },
 ];
 
-// Koraci postupka, od upita do predaje dokumentacije
 export const koraci = [
-  // "to" = stranica na koju vodi naslov kartice (bez "to" naslov nije klikabilan)
   { naslov: "Upit i ponuda", opis: "Opišite nam što vam treba i kako vam možemo pomoći. Ponudu šaljemo u roku od tjedan dana od dogovora.", to: "/#o-nama" },
   { naslov: "Teren i obrada podataka", opis: "Geodet dolazi na vašu česticu i obavlja izmjeru. Obrađujemo izmjerene podatke i radimo analizu s dostupnim arhivskim podacima katastra." },
   { naslov: "Elaborat/Podloga", opis: "Izrada elaborata ili posebnih podloga.", to: "/#blog" },
@@ -111,10 +96,6 @@ export const koraci = [
   { naslov: "Gotov proizvod", opis: "Gotovu dokumentaciju predajemo vama osobno.", to: "/#blog" },
 ];
 
-// Najnoviji članak ide prvi. Datum je GGGG-MM-DD.
-// Ako je slika preuzeta s tuđe stranice, dodaj članku polje izvor, npr.
-//   izvor: "Izvor slike: nazivstranice.hr",
-// i ono se prikaže sitno ispod gumba (isto vrijedi za kartice u "slike" niže).
 export const clanci = [
   {
     naslov: "Što je to geodezija i tko su geodeti/geometri?",
@@ -139,7 +120,7 @@ export const clanci = [
   {
     naslov: "Kada vam je potreban geodet?",
     datum: "2026-01-10",
-    slika: "/images/blog-2-web.jpg", // smanjena kopija originala blog-2.jpg
+    slika: "/images/blog-2-web.jpg",
     slikaAlt: "Muškarac u sivoj košulji gleda na ručni sat",
     izvor: "Izvor slike: Pixabay (pixabay.com)",
     sazetak: "Kupnja zemljišta, gradnja, dioba čestice: kratki pregled situacija.",
@@ -158,7 +139,7 @@ export const clanci = [
   {
     naslov: "Što je to geodetski elaborat?",
     datum: "2026-02-01",
-    slika: "/images/blog-3-web.webp", // smanjena kopija originala blog-3.png (WebP zbog prozirnosti)
+    slika: "/images/blog-3-web.webp",
     slikaAlt: "Žuta sjajna kugla s natpisom What (Što)",
     izvor: "Izvor slike: Pixabay (pixabay.com)",
     sazetak: "Geodetski elaborat je dokument koji sadrži geodetske mjere i podatke o položaju i obliku zemljišta ili građevine.",
@@ -197,7 +178,7 @@ export const clanci = [
   {
     naslov: "Što je to terenski uviđaj?",
     datum: "2026-03-02",
-    slika: "/images/blog-5-web.jpg", // smanjena kopija originala blog-5.png
+    slika: "/images/blog-5-web.jpg",
     slikaAlt: "Crtani prikaz dvojice susjeda koji razgovaraju sjedeći u sklopivim stolicama ispred kuće",
     izvor: "Izvor slike: Pixabay (pixabay.com)",
     sazetak: "Terenski uviđaj je događaj na kojem upoznajete susjede za koje niste znali da su vam susjedi, kao i one za koje ste znali.",

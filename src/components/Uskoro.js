@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 
-// Privremena stranica (Login, Novi korisnik) dok se ne napravi pravi sadržaj.
 function Uskoro({ naslov }) {
   return (
     <section className="container py-5">

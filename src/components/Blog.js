@@ -3,28 +3,24 @@ import { useLocation } from 'react-router-dom';
 import Slika from './Slika';
 import { clanci } from '../data';
 
-// "2026-10-28" -> "28. listopada 2026."
 function formatirajDatum(iso) {
   return new Date(iso + "T00:00").toLocaleDateString("hr-HR", {
     day: "numeric", month: "long", year: "numeric",
   });
 }
 
-// Veličine fontova (rem; 1rem = 16px)
-const FONT_DATUM = "1rem";          // 16px
-const FONT_IZVOR = "0.875rem";      // 14px
-const FONT_NASLOV_KARTICE = "1.375rem"; // 22px
-const FONT_NASLOV_CLANKA = "1.625rem";  // 26px
-const FONT_TEKST = "1.1875rem";     // 19px
-const RAZMAK_NASLOV = "calc(.5rem + 10px)"; // razmak naslov -> tekst (Bootstrapovih 8px + 10px)
+const FONT_DATUM = "1rem";
+const FONT_IZVOR = "0.875rem";
+const FONT_NASLOV_KARTICE = "1.375rem";
+const FONT_NASLOV_CLANKA = "1.625rem";
+const FONT_TEKST = "1.1875rem";
+const RAZMAK_NASLOV = "calc(.5rem + 10px)";
 
-// Izvor slike: crn tekst
 function Izvor({ tekst, razmak = "mt-1" }) {
   if (!tekst) return null;
   return <p className={`text-black text-end mb-0 ${razmak}`} style={{ fontSize: FONT_IZVOR }}>{tekst}</p>;
 }
 
-// Slika članka (ako je ima); inače sivi okvir s tekstom "slika"
 function SlikaClanka({ clanak, klasa, minVisina }) {
   return clanak.slika ? (
     <div className={`${klasa} bg-white position-relative`} style={{ minHeight: minVisina }}>
@@ -41,7 +37,6 @@ function SlikaClanka({ clanak, klasa, minVisina }) {
   );
 }
 
-// Sažeti prikaz: slika, datum, naslov, sažetak i gumb koji otvara cijeli članak
 function Post({ clanak, id, aktivan, podijeljeno, onOtvori }) {
   const naslov = (
     <h2 className="card-title" style={{ fontSize: FONT_NASLOV_KARTICE, marginBottom: RAZMAK_NASLOV }}>{clanak.naslov}</h2>
@@ -49,7 +44,6 @@ function Post({ clanak, id, aktivan, podijeljeno, onOtvori }) {
   return (
     <article className="card h-100 overflow-hidden">
       <div className="row g-0 h-100">
-        {/* slika s izvorom ispod nje (u otvorenom članku slike nema); članci s bezSlike nemaju ni taj stupac */}
         {!clanak.bezSlike && (
           <div className="col-12 col-sm-4 d-flex flex-column bg-white">
             <SlikaClanka clanak={clanak} klasa="flex-grow-1" minVisina={240} />
@@ -57,9 +51,7 @@ function Post({ clanak, id, aktivan, podijeljeno, onOtvori }) {
           </div>
         )}
         <div className={clanak.bezSlike ? "col-12 card-body d-flex flex-column text-center" : "col-12 col-sm-8 card-body d-flex flex-column"}>
-          {/* bez slike: naslov na vrhu u sredini */}
           {clanak.bezSlike && naslov}
-          {/* članci bez datuma (opisi poslova) ga ne prikazuju */}
           {clanak.datum && (
             <time dateTime={clanak.datum} className="text-black" style={{ fontSize: FONT_DATUM }}>
               {formatirajDatum(clanak.datum)}
@@ -70,7 +62,7 @@ function Post({ clanak, id, aktivan, podijeljeno, onOtvori }) {
 
           <button
             id={`gumb-clanka-${id}`}
-            className="btn btn-outline-success gumb-clanak d-inline-flex mt-auto align-self-end" // donji desni ugao kartice
+            className="btn btn-outline-success gumb-clanak d-inline-flex mt-auto align-self-end"
             aria-haspopup={podijeljeno ? undefined : "dialog"}
             aria-current={aktivan ? "true" : undefined}
             onClick={onOtvori}
@@ -84,7 +76,6 @@ function Post({ clanak, id, aktivan, podijeljeno, onOtvori }) {
   );
 }
 
-// Sadržaj otvorenog članka (isti u prozoru preko stranice i u lijevoj polovici)
 function ClanakSadrzaj({ clanak, onZatvori }) {
   const datum = clanak.datum && (
     <time dateTime={clanak.datum} className="text-black" style={{ fontSize: FONT_DATUM }}>{formatirajDatum(clanak.datum)}</time>
@@ -100,19 +91,14 @@ function ClanakSadrzaj({ clanak, onZatvori }) {
         </button>
       </div>
 
-      {/* otvoreni članak je bez slike (slika se vidi samo na kartici u popisu) */}
-
-      {/* bez slike: naslov na vrhu u sredini */}
       {clanak.bezSlike ? <div className="text-center">{naslov}{datum}</div> : <>{datum}{naslov}</>}
       {clanak.tekst.map((o, i) => <p key={i} className="mb-3" style={{ fontSize: FONT_TEKST }}>{o}</p>)}
     </>
   );
 }
 
-// Veliki ekrani: otvoreni članak u lijevoj polovici, popis članaka desno
 function ClanakPanel({ clanak, onZatvori }) {
   const ref = useRef(null);
-  // pri otvaranju (ili promjeni članka) fokus ide na članak, da ga čitač zaslona izgovori
   useEffect(() => { ref.current?.focus({ preventScroll: true }); }, []);
   return (
     <aside className="clanak-panel" tabIndex={-1} ref={ref} aria-labelledby="clanak-naslov">
@@ -121,14 +107,13 @@ function ClanakPanel({ clanak, onZatvori }) {
   );
 }
 
-// Manji ekrani: članak se otvori u sredini stranice preko svega
 function ClanakModal({ clanak, onZatvori }) {
   const dijalogRef = useRef(null);
 
   useEffect(() => {
-    const prethodni = document.activeElement; // vrati fokus na gumb kad se zatvori
+    const prethodni = document.activeElement;
     const staroPrepunjenje = document.body.style.overflow;
-    document.body.style.overflow = "hidden";   // stranica iza se ne pomiče
+    document.body.style.overflow = "hidden";
     dijalogRef.current?.focus();
 
     const naTipku = (e) => {
@@ -143,7 +128,6 @@ function ClanakModal({ clanak, onZatvori }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Tab ostaje unutar prozora (tipkovnica i čitači zaslona ne odlaze na stranicu iza)
   const zadrziFokus = (e) => {
     if (e.key !== "Tab") return;
     const elementi = dijalogRef.current.querySelectorAll("button, a[href]");
@@ -160,7 +144,7 @@ function ClanakModal({ clanak, onZatvori }) {
   return (
     <div
       className="clanak-pozadina"
-      onMouseDown={(e) => { if (e.target === e.currentTarget) onZatvori(); }} // klik izvan prozora zatvara
+      onMouseDown={(e) => { if (e.target === e.currentTarget) onZatvori(); }}
     >
       <div
         className="clanak-modal"
@@ -173,7 +157,6 @@ function ClanakModal({ clanak, onZatvori }) {
   );
 }
 
-// true na širokim ekranima (Bootstrap "lg" = od 992 px)
 function useVeliki() {
   const upit = "(min-width: 992px)";
   const [veliki, setVeliki] = useState(() => window.matchMedia(upit).matches);
@@ -187,19 +170,16 @@ function useVeliki() {
 }
 
 function Blog() {
-  // redni broj otvorenog članka (null = nijedan)
   const [otvoreniId, setOtvoreniId] = useState(null);
   const veliki = useVeliki();
-  const podijeljeno = veliki && otvoreniId !== null; // lijevo popis, desno članak
+  const podijeljeno = veliki && otvoreniId !== null;
 
-  // dolazak iz izbornika "Vrste poslova": otvori članak s tim naslovom
   const { state, key } = useLocation();
   useEffect(() => {
     const i = clanci.findIndex(c => c.naslov === state?.clanak);
     if (i >= 0) setOtvoreniId(i);
   }, [state, key]);
 
-  // zatvaranje u podijeljenom prikazu: fokus se vraća na gumb tog članka
   const zatvoriPanel = () => {
     const id = otvoreniId;
     setOtvoreniId(null);
@@ -216,34 +196,27 @@ function Blog() {
 
   return (
     <section className="container py-5">
-      {/* clamp(najmanje, ovisno o širini ekrana, najviše): mobitel = najmanje, veliki ekran = najviše */}
-      <div className="text-center" style={{ marginBottom: "calc(1.5rem + 20px)" }}> {/* na sredini, +20px razmaka prema ostatku */}
-        {/* Naslov "Blog" ostaje na sredini, kao prije. Nitni križ (vanjska kružnica 2px + 3 unutarnje jednako
-            razmaknute + križ + crvena točka) je vezan uz slovo "o", pa mu je sredina točno u sredini tog slova.
-            Promjer = 3,6 puta veličina slova. Gornji i donji padding (1,3em) rezervira mjesto za kružnicu,
-            da ne ulazi u header ni u podnaslov. */}
+      <div className="text-center" style={{ marginBottom: "calc(1.5rem + 20px)" }}>
         <h2
           aria-label="Blog"
           className="h2 mb-0"
           style={{
             fontSize: "clamp(2rem, 6vw, 4rem)", lineHeight: 1,
-            paddingTop: "1.3em", paddingBottom: "calc(1.3em + 5px)", /* +5px jer je kružnica spuštena */
+            paddingTop: "1.3em", paddingBottom: "calc(1.3em + 5px)",
             isolation: "isolate",
-            /* naslov i kružnica podignuti zajedno 2,5px: razmak header -> kružnica = kružnica -> podnaslov (oko 50,5px) */
             position: "relative", top: -2.5,
-            marginBottom: "calc(.5rem + 40px)", /* 8px + 40px razmaka prema podnaslovu */
+            marginBottom: "calc(.5rem + 40px)",
           }}
         >
           <span aria-hidden="true">
             Bl
             <span style={{ position: "relative" }}>
               o
-              {/* kružnice i križ iza slova (z-index -1 ostaje unutar naslova zbog isolation) */}
               <span
                 className="position-absolute top-50 start-50"
                 style={{
                   width: "3.6em", height: "3.6em", border: "2px solid #000", borderRadius: "50%",
-                  transform: "translate(-50%, calc(-50% + 5px))", zIndex: -1, pointerEvents: "none", /* +5px = spuštena */
+                  transform: "translate(-50%, calc(-50% + 5px))", zIndex: -1, pointerEvents: "none",
                 }}
               >
                 <svg
@@ -251,16 +224,13 @@ function Blog() {
                   className="position-absolute top-0 start-0 w-100 h-100"
                   fill="none" stroke="#000" strokeWidth="1"
                 >
-                  {/* tri unutarnje kružnice, razmak među svima (i do vanjske) je 12,5 */}
                   <circle cx="50" cy="50" r="37.5" vectorEffect="non-scaling-stroke" />
                   <circle cx="50" cy="50" r="25" vectorEffect="non-scaling-stroke" />
                   <circle cx="50" cy="50" r="12.5" vectorEffect="non-scaling-stroke" />
-                  {/* križ */}
                   <line x1="0" y1="50" x2="100" y2="50" vectorEffect="non-scaling-stroke" />
                   <line x1="50" y1="0" x2="50" y2="100" vectorEffect="non-scaling-stroke" />
                 </svg>
               </span>
-              {/* crvena točka (promjer 8px) točno u sredini slova "o", iznad slova */}
               <span
                 className="position-absolute top-50 start-50"
                 style={{ width: 8, height: 8, background: "red", borderRadius: "50%", transform: "translate(-50%, calc(-50% + 5px))", zIndex: 1 }}
@@ -273,7 +243,6 @@ function Blog() {
       </div>
 
       {podijeljeno ? (
-        /* široki ekran, članak otvoren: lijeva polovica = popis članaka, desna = otvoreni članak */
         <div className="row g-3">
           <div className="col-lg-6">
             <div className="d-flex flex-column gap-3">{popis}</div>
@@ -284,12 +253,10 @@ function Blog() {
         </div>
       ) : (
         <>
-          {/* 2 članka po retku na velikim ekranima, 1 na manjim */}
           <div className="row g-3">
             {popis.map((p, i) => <div key={i} className="col-12 col-lg-6">{p}</div>)}
           </div>
 
-          {/* manji ekrani: članak preko cijele stranice */}
           {otvoreniId !== null && (
             <ClanakModal clanak={clanci[otvoreniId]} onZatvori={() => setOtvoreniId(null)} />
           )}

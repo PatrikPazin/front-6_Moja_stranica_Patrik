@@ -1,5 +1,3 @@
-// Gumb učvršćen 20px od donjeg i desnog ruba preglednika: putuje uz pomicanje stranice
-// i vraća na vrh. Prikazuje se jednom (App.js), na svim stranicama.
 function NatragNaVrh() {
   const naVrh = () => {
     const mirno = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

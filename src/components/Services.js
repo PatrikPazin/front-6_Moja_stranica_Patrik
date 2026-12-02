@@ -3,8 +3,6 @@ import { Link } from 'react-router-dom';
 import Slika from './Slika';
 import { usluge } from '../data';
 
-// Padajući izbornik "Vrste poslova": svaka stavka vodi na svoj članak u blogu.
-// Koristi se i u kartici ispod i u kartici u carouselu.
 function PoslovniIzbornik({ usluga }) {
   const [otvoreno, setOtvoreno] = useState(false);
 
@@ -16,7 +14,6 @@ function PoslovniIzbornik({ usluga }) {
 
   const prebaci = () => (otvoreno ? zatvori() : setOtvoreno(true));
 
-  // Dok je izbornik otvoren: klik/dodir izvan njega, scrollanje stranice ili tipka Esc ga zatvara
   useEffect(() => {
     if (!otvoreno) return;
     const izvan = (e) => {
@@ -25,7 +22,7 @@ function PoslovniIzbornik({ usluga }) {
     const tipka = (e) => {
       if (e.key === "Escape") {
         zatvori();
-        gumbRef.current?.focus(); // vrati fokus na gumb (važno za tipkovnicu i čitače zaslona)
+        gumbRef.current?.focus();
       }
     };
     document.addEventListener("pointerdown", izvan);
@@ -38,8 +35,6 @@ function PoslovniIzbornik({ usluga }) {
     };
   }, [otvoreno]);
 
-  // Izbornik je u "plutajućem" panelu (position: absolute),
-  // pa se kartica ne produljuje, nego se panel prikaže iznad nižih kartica.
   return (
     <div className="position-relative" ref={korijen}>
       <button
@@ -60,7 +55,7 @@ function PoslovniIzbornik({ usluga }) {
               <Link
                 key={naziv}
                 to="/#blog"
-                state={{ clanak: naziv }} // Blog.js po ovom naslovu otvori članak
+                state={{ clanak: naziv }}
                 className="list-group-item list-group-item-action"
                 onClick={zatvori}
               >
@@ -76,11 +71,8 @@ function PoslovniIzbornik({ usluga }) {
 
 function ServiceCard({ usluga }) {
   return (
-    // bez overflow-hidden, da panel izbornika ne bude odrezan rubom kartice
     <article className="card h-100">
-      {/* h-100: red (a time i slika s izvorom) se rasteže do dna kartice, i kad je susjedna kartica viša */}
       <div className="row g-0 h-100">
-        {/* mjesto za sliku: 2/12. Ako usluga ima "slika" u data.js, prikaže se ona (s izvorom ispod) */}
         {usluga.slika ? (
           <div className="col-12 col-sm-4 slika-kartice bg-white d-flex flex-column">
             <div className="position-relative flex-grow-1" style={{ minHeight: 160 }}>
@@ -109,14 +101,12 @@ function ServiceCard({ usluga }) {
   );
 }
 
-const U_POPISU = usluge;             // kartice ispod carousela
-
+const U_POPISU = usluge;
 
 function Services() {
   return (
     <section className="container py-5">
       <h2 className="h2 mb-4">Primjeri poslova u geodeziji</h2>
-      {/* 2 kartice po retku na velikim ekranima, 1 na manjim */}
       <div className="row g-3">
         {U_POPISU.map(u => (
           <div key={u.naslov} className="col-12 col-lg-6">
