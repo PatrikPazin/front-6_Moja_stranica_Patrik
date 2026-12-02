@@ -55,7 +55,7 @@ function Header() {
         </address>
         <div className="container pt-3">
           <div ref={redRef} className={"header-red header-" + nacin}>
-            <Link to="/" className="header-logo podnozje-slika logo-okvir" aria-label="GeoPiket – početna stranica">
+            <Link to="/#o-nama" className="header-logo podnozje-slika logo-okvir" aria-label="GeoPiket – O nama">
               <Logo />
             </Link>
             {nacin === "hamburger" && (
