@@ -3,7 +3,7 @@ import { oNama, kontakt } from '../data';
 function ONama() {
   return (
     <section className="container py-5">
-      <h2 className="h2 mb-3">O nama</h2>
+      <h2 className="h2 mb-3 text-center">O nama</h2>
       <p className="text-black mb-4">{oNama.uvod}</p>
 
       {oNama.vrijednosti.map(v => (

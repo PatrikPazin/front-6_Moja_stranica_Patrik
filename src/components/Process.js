@@ -4,7 +4,7 @@ import { koraci } from '../data';
 function Process() {
   return (
     <section className="container py-5">
-      <h2 className="h2 mb-4">Postupak</h2>
+      <h2 className="h2 mb-4 text-center">Postupak</h2>
 
       <div className="row justify-content-center">
         <div className="col-12 col-md-8 col-lg-4">
