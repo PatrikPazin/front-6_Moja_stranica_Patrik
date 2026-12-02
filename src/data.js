@@ -308,6 +308,7 @@ export const clanci = [
   {
     naslov: "Analiza i obrada podataka",
     bezSlike: true,
+    bezGumba: true,
     sazetak: "Analiza i obrada podataka",
     tekst: [
       "Analiza i obrada podataka",

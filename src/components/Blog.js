@@ -60,16 +60,18 @@ function Post({ clanak, id, aktivan, istaknut, podijeljeno, onOtvori }) {
           {!clanak.bezSlike && naslov}
           <p className={"card-text text-secondary text-wrap text-break" + (clanak.bezSlike ? " text-start" : "")} style={{ whiteSpace: "pre-line", fontSize: FONT_TEKST }}>{clanak.sazetak}</p>
 
-          <button
-            id={`gumb-clanka-${id}`}
-            className="btn btn-outline-success gumb-clanak d-inline-flex mt-auto align-self-end"
-            aria-haspopup={podijeljeno ? undefined : "dialog"}
-            aria-current={aktivan ? "true" : undefined}
-            onClick={onOtvori}
-          >
-            <span>Pročitaj cijeli članak</span>
-            <span aria-hidden="true">→</span>
-          </button>
+          {!clanak.bezGumba && (
+            <button
+              id={`gumb-clanka-${id}`}
+              className="btn btn-outline-success gumb-clanak d-inline-flex mt-auto align-self-end"
+              aria-haspopup={podijeljeno ? undefined : "dialog"}
+              aria-current={aktivan ? "true" : undefined}
+              onClick={onOtvori}
+            >
+              <span>Pročitaj cijeli članak</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          )}
         </div>
       </div>
     </article>
