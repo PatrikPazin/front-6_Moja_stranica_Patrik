@@ -31,15 +31,15 @@ function SekcijskaTraka() {
 const bezAnimacije = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function Pocetna() {
-  const { hash, key } = useLocation();
+  const { hash, key, state } = useLocation();
 
   useEffect(() => {
     const id = hash.slice(1);
-    if (!id) return;
+    if (!id || state?.clanak) return;
     const behavior = bezAnimacije() ? "auto" : "smooth";
     if (id === "pocetna") { window.scrollTo({ top: 0, behavior }); return; }
     document.getElementById(id)?.scrollIntoView({ behavior, block: "start" });
-  }, [hash, key]);
+  }, [hash, key, state]);
 
   useEffect(() => {
     let cekanje = false;

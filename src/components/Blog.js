@@ -42,7 +42,7 @@ function Post({ clanak, id, aktivan, podijeljeno, onOtvori }) {
     <h2 className="card-title" style={{ fontSize: FONT_NASLOV_KARTICE, marginBottom: RAZMAK_NASLOV }}>{clanak.naslov}</h2>
   );
   return (
-    <article className="card h-100 overflow-hidden">
+    <article id={`kartica-clanka-${id}`} className="card h-100 overflow-hidden">
       <div className="row g-0 h-100">
         {!clanak.bezSlike && (
           <div className="col-12 col-sm-4 d-flex flex-column bg-white">
@@ -177,7 +177,11 @@ function Blog() {
   const { state, key } = useLocation();
   useEffect(() => {
     const i = clanci.findIndex(c => c.naslov === state?.clanak);
-    if (i >= 0) setOtvoreniId(i);
+    if (i < 0) return;
+    const mirno = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const kartica = document.getElementById(`kartica-clanka-${i}`);
+    kartica?.scrollIntoView({ behavior: mirno ? "auto" : "smooth", block: "center" });
+    document.getElementById(`gumb-clanka-${i}`)?.focus({ preventScroll: true });
   }, [state, key]);
 
   const zatvoriPanel = () => {
