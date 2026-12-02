@@ -288,7 +288,7 @@ header { border-bottom: 5px solid #dc3545; }
   background: #fff; color: #000; font-size: .875rem;
 }
 
-:root { --naslov-sekcije-bg: rgba(0, 0, 0, 0.08); }
+:root { --naslov-sekcije-alfa: 0.08; --naslov-sekcije-bg: rgba(0, 0, 0, var(--naslov-sekcije-alfa)); }
 .naslov-sekcije {
   font-weight: 700;
   padding: 5px 0;
@@ -299,4 +299,17 @@ header { border-bottom: 5px solid #dc3545; }
 @media (min-width: 992px) {
   .sekcije-uz-sebe > .sekcija:first-child .naslov-sekcije { clip-path: inset(0 -1.5rem 0 -100vmax); }
   .sekcije-uz-sebe > .sekcija:last-child .naslov-sekcije { clip-path: inset(0 -100vmax 0 -1.5rem); }
+}
+
+.blog-pojas {
+  position: absolute; top: 50%; left: 50%;
+  width: calc(3.6em + 10px); height: calc(3.6em + 10px);
+  transform: translate(-50%, calc(-50% + 5px));
+  border-radius: 50%; background: #000; opacity: var(--naslov-sekcije-alfa);
+  z-index: -1; pointer-events: none;
+}
+.blog-pojas::before {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 0; height: calc(1em + 10px); transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 100vmax #000; clip-path: inset(0 -100vmax);
 }

@@ -212,6 +212,7 @@ function Blog() {
             Bl
             <span style={{ position: "relative" }}>
               o
+              <span className="blog-pojas" aria-hidden="true" />
               <span
                 className="position-absolute top-50 start-50"
                 style={{
