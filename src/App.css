@@ -316,13 +316,8 @@ header { border-bottom: 5px solid #dc3545; }
 
 article.card { transition: background-color .6s ease, box-shadow .6s ease; }
 article.card.kartica-istaknuta {
-  --bs-card-bg: rgba(255, 224, 130, 0.6);
-  box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.55);
-  animation: isticanje 1.2s ease-in-out 2;
-}
-@keyframes isticanje {
-  50% { box-shadow: 0 0 0 10px rgba(255, 193, 7, 0.25); }
+  --bs-card-bg: rgba(255, 240, 170, 0.45);
 }
 @media (prefers-reduced-motion: reduce) {
-  article.card, article.card.kartica-istaknuta { transition: none; animation: none; }
+  article.card { transition: none; }
 }
