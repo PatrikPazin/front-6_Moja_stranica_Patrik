@@ -106,7 +106,7 @@ const U_POPISU = usluge;
 function Services() {
   return (
     <section className="container py-5">
-      <h2 className="h2 mb-4 text-center">Primjeri poslova u geodeziji</h2>
+      <h2 className="h2 mb-4 text-center naslov-sekcije">Primjeri poslova u geodeziji</h2>
       <div className="row g-3">
         {U_POPISU.map(u => (
           <div key={u.naslov} className="col-12 col-lg-6">

@@ -75,7 +75,7 @@ function Kontakt() {
 
   return (
     <section className="container py-5 kontakt-crno">
-      <h2 className="h2 mb-4 text-center">Kontaktirajte nas</h2>
+      <h2 className="h2 mb-4 text-center naslov-sekcije">Kontaktirajte nas</h2>
       <div className="row">
         <div className="col-12">
           <form onSubmit={posalji} noValidate>
