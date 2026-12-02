@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import Slika from './Slika';
 import { clanci } from '../data';
@@ -58,7 +58,7 @@ function Post({ clanak, id, aktivan, podijeljeno, onOtvori }) {
             </time>
           )}
           {!clanak.bezSlike && naslov}
-          <p className="card-text text-secondary text-wrap text-break" style={{ whiteSpace: "pre-line", fontSize: FONT_TEKST }}>{clanak.sazetak}</p>
+          <p className={"card-text text-secondary text-wrap text-break" + (clanak.bezSlike ? " text-start" : "")} style={{ whiteSpace: "pre-line", fontSize: FONT_TEKST }}>{clanak.sazetak}</p>
 
           <button
             id={`gumb-clanka-${id}`}
@@ -186,6 +186,9 @@ function Blog() {
     setTimeout(() => document.getElementById(`gumb-clanka-${id}`)?.focus(), 0);
   };
 
+  const prviBezSlike = clanci.findIndex(c => c.bezSlike);
+  const praznoMjesto = prviBezSlike > 0 && prviBezSlike % 2 === 1;
+
   const popis = clanci.map((c, i) => (
     <Post
       key={i} clanak={c} id={i}
@@ -255,7 +258,12 @@ function Blog() {
       ) : (
         <>
           <div className="row g-3">
-            {popis.map((p, i) => <div key={i} className="col-12 col-lg-6">{p}</div>)}
+            {popis.map((p, i) => (
+              <Fragment key={i}>
+                {praznoMjesto && i === prviBezSlike && <div className="col-lg-6 d-none d-lg-block" aria-hidden="true" />}
+                <div className="col-12 col-lg-6">{p}</div>
+              </Fragment>
+            ))}
           </div>
 
           {otvoreniId !== null && (
