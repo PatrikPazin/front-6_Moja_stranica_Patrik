@@ -70,8 +70,6 @@ export const usluge = [
       ["Geodetska situacija građevne čestice",],
       ["Geodetski snimak za legalizaciju",],
       ["Geodetska podloga za zahvat u prostoru",],
-      ["Geodetski snimak izvedenog stanja",],
-      ["Posebne podloge za razne svrhe",],
     ],
   },
   {
