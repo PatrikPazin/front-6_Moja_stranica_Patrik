@@ -158,7 +158,7 @@ export const clanci = [
   {
     naslov: "Što je to geodetski elaborat?",
     datum: "2026-02-01",
-    slika: "/images/blog-3-web.png", // smanjena kopija originala blog-3.png (PNG zbog prozirnosti)
+    slika: "/images/blog-3-web.webp", // smanjena kopija originala blog-3.png (WebP zbog prozirnosti)
     slikaAlt: "Žuta sjajna kugla s natpisom What (Što)",
     izvor: "Izvor slike: Pixabay (pixabay.com)",
     sazetak: "Geodetski elaborat je dokument koji sadrži geodetske mjere i podatke o položaju i obliku zemljišta ili građevine.",

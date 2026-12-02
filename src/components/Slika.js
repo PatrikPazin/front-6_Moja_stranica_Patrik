@@ -8,7 +8,8 @@ function Slika({ src, alt = "", ...ostalo }) {
   if (!src || neuspjela === src) return null;
   // putanje iz public mape ("/images/...") dobivaju ispred podmapu iz "homepage" (package.json)
   const adresa = src.startsWith("/") ? process.env.PUBLIC_URL + src : src;
-  return <img src={adresa} alt={alt} onError={() => setNeuspjela(src)} {...ostalo} />;
+  // loading="lazy": slike se učitavaju tek kad im se stranica približi (brže prvo učitavanje)
+  return <img src={adresa} alt={alt} loading="lazy" decoding="async" onError={() => setNeuspjela(src)} {...ostalo} />;
 }
 
 export default Slika;
