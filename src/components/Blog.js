@@ -37,12 +37,12 @@ function SlikaClanka({ clanak, klasa, minVisina }) {
   );
 }
 
-function Post({ clanak, id, aktivan, podijeljeno, onOtvori }) {
+function Post({ clanak, id, aktivan, istaknut, podijeljeno, onOtvori }) {
   const naslov = (
     <h2 className="card-title" style={{ fontSize: FONT_NASLOV_KARTICE, marginBottom: RAZMAK_NASLOV }}>{clanak.naslov}</h2>
   );
   return (
-    <article id={`kartica-clanka-${id}`} className="card h-100 overflow-hidden">
+    <article id={`kartica-clanka-${id}`} className={"card h-100 overflow-hidden" + (istaknut ? " kartica-istaknuta" : "")}>
       <div className="row g-0 h-100">
         {!clanak.bezSlike && (
           <div className="col-12 col-sm-4 d-flex flex-column bg-white">
@@ -171,6 +171,7 @@ function useVeliki() {
 
 function Blog() {
   const [otvoreniId, setOtvoreniId] = useState(null);
+  const [istaknutiId, setIstaknutiId] = useState(null);
   const veliki = useVeliki();
   const podijeljeno = veliki && otvoreniId !== null;
 
@@ -178,6 +179,7 @@ function Blog() {
   useEffect(() => {
     const i = clanci.findIndex(c => c.naslov === state?.clanak);
     if (i < 0) return;
+    setIstaknutiId(i);
     const mirno = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const kartica = document.getElementById(`kartica-clanka-${i}`);
     kartica?.scrollIntoView({ behavior: mirno ? "auto" : "smooth", block: "center" });
@@ -196,8 +198,8 @@ function Blog() {
   const popis = clanci.map((c, i) => (
     <Post
       key={i} clanak={c} id={i}
-      aktivan={otvoreniId === i} podijeljeno={podijeljeno}
-      onOtvori={() => setOtvoreniId(i)}
+      aktivan={otvoreniId === i} istaknut={istaknutiId === i} podijeljeno={podijeljeno}
+      onOtvori={() => { setOtvoreniId(i); setIstaknutiId(null); }}
     />
   ));
 

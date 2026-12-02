@@ -313,3 +313,16 @@ header { border-bottom: 5px solid #dc3545; }
   width: 0; height: calc(1em + 10px); transform: translate(-50%, -50%);
   box-shadow: 0 0 0 100vmax #000; clip-path: inset(0 -100vmax);
 }
+
+article.card { transition: background-color .6s ease, box-shadow .6s ease; }
+article.card.kartica-istaknuta {
+  --bs-card-bg: rgba(255, 224, 130, 0.6);
+  box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.55);
+  animation: isticanje 1.2s ease-in-out 2;
+}
+@keyframes isticanje {
+  50% { box-shadow: 0 0 0 10px rgba(255, 193, 7, 0.25); }
+}
+@media (prefers-reduced-motion: reduce) {
+  article.card, article.card.kartica-istaknuta { transition: none; animation: none; }
+}
