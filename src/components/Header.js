@@ -42,7 +42,7 @@ function Header() {
       ))}
       {prijavljen && (
         <button type="button" className="nav-link nav-logout" onClick={() => { odjavi(); zatvoriFn(); navigate("/"); }}>
-          <span style={{ fontSize: ".8em" }}>Dobrodošao, {ime}.</span> Odjava
+          <span style={{ fontSize: ".8em" }}>Dobro došli, {ime}.</span> Odjava
         </button>
       )}
     </>
@@ -82,7 +82,7 @@ function Header() {
           {/* nevidljiva kopija izbornika u jednom redu: služi samo za mjerenje potrebne širine */}
           <div ref={mjeraRef} className="nav izbornik izbornik-mjera" aria-hidden="true">
             {prikazani.map(l => <span key={l.to} className="nav-link">{l.naziv}</span>)}
-            {prijavljen && <span className="nav-link nav-logout"><span style={{ fontSize: ".8em" }}>Dobrodošao, {ime}.</span> Odjava</span>}
+            {prijavljen && <span className="nav-link nav-logout"><span style={{ fontSize: ".8em" }}>Dobro došli, {ime}.</span> Odjava</span>}
           </div>
         </div>
       </nav>

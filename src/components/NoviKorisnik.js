@@ -144,7 +144,7 @@ function NoviKorisnik() {
             onKeyUp={e => { if (e.key === " " || e.key === "Enter") prikazi(id, false); }}
             onContextMenu={e => e.preventDefault()}
             disabled={!otkljucano(id)}
-            title="Drži pritisnuto za prikaz lozinke"
+            title="Držite pritisnuto za prikaz lozinke"
             aria-label="Prikaži lozinku dok držite pritisnuto"
           >
             {vidljiva ? <EyeSlash aria-hidden="true" /> : <Eye aria-hidden="true" />}

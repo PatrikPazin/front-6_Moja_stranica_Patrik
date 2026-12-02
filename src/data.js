@@ -21,7 +21,7 @@ export const slike = [
 
 // Stranica "O nama". Primjer tekstova, zamijeni svojima.
 export const oNama = {
-  uvod: "Geodetski ured s dugogodišnjim iskustvom. Naš cilj je da vam složen postupak objasnimo jednostavno, riješimo ga brzo i točno te da Vam olakšamo rješavanje imovinskopravnih predmeta.",
+  uvod: "Geodetski ured s dugogodišnjim iskustvom. Naš cilj je da vam složen postupak objasnimo jednostavno, riješimo ga brzo i točno te da vam olakšamo rješavanje imovinskopravnih predmeta.",
   vrijednosti: [
     { naslov: "Stručnost", opis: "Ovlašteni inženjeri geodezije i suradnici s višegodišnjim iskustvom." },
     { naslov: "Jasna komunikacija", opis: "Unaprijed objašnjavamo korake, rokove i troškove te stojimo na raspolaganju za dodatne dogovore i promjene." },
@@ -62,7 +62,7 @@ export const usluge = [
   },
   {
     naslov: "Evidentiranje podataka o zgradama / ucrtavanje zgrada na katastarskim česticama",
-    opis: "Imate neucrtanu kuću, zgradu ili pomoćni objekt ili želite ažurirati podatke o vašoj zgradi?",
+    opis: "Imate neucrtanu kuću, zgradu ili pomoćni objekt ili želite ažurirati podatke o svojoj zgradi?",
     slika: "/images/main-2-web.jpg", // smanjena kopija (900px) originala main-2.jpg
     slikaAlt: "Dječji crtež kuće drvenim bojicama: plavi krov, ljubičasti zidovi, žuti prozori i zelena vrata",
     izvor: "Izvor slike: Pixabay (pixabay.com)",
@@ -132,7 +132,7 @@ export const clanci = [
       "Naš je posao da svim uključenim strankama, bio to investitor koji je naručio izradu elaborata ili nositelj prava na susjednim katastarskim česticama (čitaj: susjed), zaštitimo njihovo vlasništvo i posjed.",
       "Ne kažu bez veze da je dobrosusjedski odnos jedan od čimbenika sretnog života. Ne, nije ovo šala. Zamislite da ste u svađi sa susjedom oko međe… Vi tvrdite da je međa „ovdje”, a susjed s druge strane govori da nije, da je „tamo”. Nema razloga da gutate knedle kada se približavate toj međi, u nadi da se nećete opet posvađati sa susjedom zato što je, eto, kamen sa zida pao na njegovo zemljište…",
       "Kada se zna gdje su međe, kada su geodetskim elaboratom definirane, tada vam nitko ne može tvrditi drukčije samo zato što je geodet utvrdio vašu među i katastar je proveo. Napetosti su uvijek moguće i nakon toga, ali s ovjerenim elaboratom imate dokaz da je tako kako piše u njemu.",
-      "Geodeti su tu da vama pomognu pročitati i shvatiti probleme i njihova rješenja vezana uz vašu česticu/parcelu. Bilo da se radi o vašoj čestici/parceli ili o susjedovoj, neovisno o tome koja je predmet radnje.",
+      "Geodeti su tu da vam pomognu pročitati i shvatiti probleme i njihova rješenja vezana uz vašu česticu/parcelu. Bilo da se radi o vašoj čestici/parceli ili o susjedovoj, neovisno o tome koja je predmet radnje.",
     ],
   },
 
@@ -169,11 +169,11 @@ export const clanci = [
       "Bitno je napomenuti da je geodetski plan sklon promjenama, ali geodetski elaborat je trajan dokument koji dokazuje da je neka promjena provedena s razlogom i mora se uzeti u obzir pri izradi drugih geodetskih elaborata koji obuhvaćaju okolinu tog elaborata.",
       "Evo jednog jednostavnog primjera: vaša čestica evidentirana je geodetskim elaboratom prije, recimo, pet godina. U međuvremenu je susjed odlučio evidentirati svoju česticu/parcelu geodetskim elaboratom. Budući da je vaša čestica ranije evidentirana i njezine su lomne točke službeno zabilježene u katastru, bilo koji elaborat koji dotiče vašu među mora zadržati već utvrđeni tok međe. Ako bi se međa iz nekog razloga mijenjala, vi to morate prihvatiti svojim potpisom. Inače bi se susjed (a i ovlaštenik koji je izradio taj elaborat) izložio pravnoj odgovornosti za mijenjanje službenih podataka u katastru bez vašeg pristanka.",
       "Možda zvuči nerealno, ali tako to ide s aktima/dokumentima. Od 2007. godine, kada je katastar prešao na digitalni sustav, svi su elaborati trajno pohranjeni u digitalnom obliku i dostupni su svima koji imaju pristup katastru. Samo je dio ranijih elaborata (negdje veći, negdje manji) prenesen u digitalni oblik. Posao je geodeta da sve te podatke iz prijašnjih elaborata sažme u cjelinu koja će u konačnici prikazati realno stanje čestice/parcele kroz povijest, od njezina nastanka do danas.",
-      "Naravno, geodet ne zna i nema sve podatke koje biste vi mogli tražiti, ali zna gdje ih se može pronaći pa i koga pitati za potrebne informacije. Geodet je tu da vama pomogne pročitati i shvatiti probleme i njihova rješenja vezana uz vašu česticu/parcelu. Bilo da se radi o vašoj čestici/parceli ili o susjedovoj, neovisno o tome koja je predmet radnje.",
+      "Naravno, geodet ne zna i nema sve podatke koje biste vi mogli tražiti, ali zna gdje ih se može pronaći pa i koga pitati za potrebne informacije. Geodet je tu da vam pomogne pročitati i shvatiti probleme i njihova rješenja vezana uz vašu česticu/parcelu. Bilo da se radi o vašoj čestici/parceli ili o susjedovoj, neovisno o tome koja je predmet radnje.",
       "Ako želite saznati više o geodetskim elaboratima, slobodno na internetu pronađite vama najbliži geodetski ured i raspitajte se o svojoj nekretnini.",
       "Izrada geodetskog elaborata nije posao od samo jednog ili dva dana. Iza jednog elaborata, pa i najlakšeg mogućeg, stoji dovoljno posla da opravda svoj trošak.",
       "Nažalost, u tom poslu nema „samo”. Još u srednjoj školi nas uče da je 1 mm na planu otprilike 1 m na terenu, ovisno o mjerilu prikazivanja tih podataka.",
-      "Ali nije sve tako crno, ili sivo. Geodet je tu da vama pomogne u području nekretnina kao što vam doktor pomaže s vašim zdravljem.",
+      "Ali nije sve tako crno, ili sivo. Geodet je tu da vam pomogne u području nekretnina kao što vam doktor pomaže s vašim zdravljem.",
       "Bilo da se radi o diobi čestice, evidentiranju stvarnog položaja ili izradi podloge za gradnju kuće, jedino to smije raditi geodet.",
     ],
   },
@@ -226,9 +226,9 @@ export const clanci = [
     sazetak: "Elaborat za diobu ili spajanje katastarskih čestica",
     tekst: [
       "Kad god bi se trebalo ili željelo dijeliti/spajati katastarske čestice, to zovemo parcelacijom. Da bi se čestice mogle parcelirati, one se prvo MORAJU nalaziti u građevinskom dijelu prostornog plana nadležne lokalne samouprave - bez toga nije moguće dijeliti/spajati čestice osim u iznimnim slučajevima kao što su sudske presude ili neki drugi akt slične pravne težine.",
-      "Da bi se čestica mogla parcelirati, prvi korak bilo bi Uvjerenje o statusu čestice - dokument koji izdaje odjel za prostorno uređenje koji potvrđuje da je predmetna čestica u građevinskom dijelu prostornog plana. Sve vaše želje prenesete vašem geodetu i on će napraviti parcelacijski elaborat.",
+      "Da bi se čestica mogla parcelirati, prvi korak bilo bi Uvjerenje o statusu čestice - dokument koji izdaje odjel za prostorno uređenje koji potvrđuje da je predmetna čestica u građevinskom dijelu prostornog plana. Sve svoje želje prenesete svojem geodetu i on će napraviti parcelacijski elaborat.",
       "Parcelacijski elaborat može se izraditi da bi se smanjila velika čestica ili da bi se više manjih spojilo u jednu veću česticu.",
-      "Dodatno, postoji i opcija da se čestica/e dijele/spajaju prema drugim aktima kao što su građevinska dozvola ili Rješenje o formiranju građevne čestice, pa slobodno upitajte vašeg odabranog geodeta da vam objasni razliku.",
+      "Dodatno, postoji i opcija da se čestica/e dijele/spajaju prema drugim aktima kao što su građevinska dozvola ili Rješenje o formiranju građevne čestice, pa slobodno upitajte svojeg odabranog geodeta da vam objasni razliku.",
     ],
   },
   {
@@ -262,7 +262,7 @@ export const clanci = [
       "Ako je građevina tek sagrađena, tada je potrebno novim elaboratom ucrtavanja zgrade potvrditi njezin položaj u prostoru sukladno ishođenoj građevinskoj dozvoli. Tada se tim elaboratom paralelno može ishoditi Uporabna dozvola za tu građevinu te ako dođe do slučaja da je elaborat ucrtavanja bude potvrđen prije nego što se izda uporabna dozvola, tada nju samo donesete u katastarski ured, gdje upišu u katastarski operat da je vaša građevina legalna te prilože uporabnu dozvolu geodetskom elaboratu kao temeljni akt izrade tog elaborata.",
       "Ako je zgrada postojeća, moguće je da ona nema upisan akt o legalnosti jer možda, tada kada je bila sagrađena nije bilo potrebno ishoditi akt za uporabu zgrade, ali u današnje je doba taj akt neophodan.",
       "Možda je građevina dovoljno stara da se vidi na Digitalnom ortofoto snimku (DOF 68) pa se za nju može ishoditi uporabna dozvola za zgrade sagrađene prije 15. veljače 1968. godine. Ako je zgrada novijeg doba, možda za nju i nije potrebna uporabna dozvola, već je dovoljna samo građevinska dozvola. Možda je zgrada iz još novijeg doba pa je iz nelegalne postala legalna (legalizacija), ALI samo do 2011. godine, jer ako zgrada nije vidljiva na DOF 2011, tada se za nju ne može ishoditi Rješenje o izvedenom stanju, koje nadomješta uporabnu dozvolu…",
-      "Sve novije zgrade modernog doba (nakon 2011. godine) MORAJU imati uporabnu dozvolu ili se smatraju nelegalnima u prostoru te ne mogu biti legalizirane. Dodatni spas za sada je izrada projekta za gradnju pri čemu bi se morala ishoditi dokumentacija kao da zgrada ne postoji, platiti sva potrebna davanja i dokumentaciju te nastaviti prema uporabnoj dozvoli za zgradu. Sve to govorimo u najboljem slučaju, što nije uvijek slučaj za svaki predmet. Geodet će Vam najlakše to objasniti kada ga uputite u vaš slučaj…",
+      "Sve novije zgrade modernog doba (nakon 2011. godine) MORAJU imati uporabnu dozvolu ili se smatraju nelegalnima u prostoru te ne mogu biti legalizirane. Dodatni spas za sada je izrada projekta za gradnju pri čemu bi se morala ishoditi dokumentacija kao da zgrada ne postoji, platiti sva potrebna davanja i dokumentaciju te nastaviti prema uporabnoj dozvoli za zgradu. Sve to govorimo u najboljem slučaju, što nije uvijek slučaj za svaki predmet. Geodet će vam najlakše to objasniti kada ga uputite u svoj slučaj…",
     ],
   },
   {
@@ -353,7 +353,7 @@ export const clanci = [
       "Možda ste dobili poziv za terenski uviđaj i ne znate što točno piše?",
       "Možda želite saznati što vas očekuje ako želite graditi novu kuću/zgradu?",
       "Možda ne znate gdje je katastarska čestica koju ste naslijedili?",
-      "Javite se vašem geodetu od povjerenja i on će vam sve stručno objasniti."
+      "Javite se svojem geodetu od povjerenja i on će vam sve stručno objasniti."
     ],
   },
 ];
