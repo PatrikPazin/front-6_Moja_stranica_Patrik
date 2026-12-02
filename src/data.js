@@ -309,7 +309,7 @@ export const clanci = [
     naslov: "Analiza i obrada podataka",
     bezSlike: true,
     bezGumba: true,
-    sazetak: "Analiza i obrada podataka",
+    sazetak: "Mjereni podaci + arhivski podaci iz katastra = najrealniji rezultat izgleda čestice.",
     tekst: [
       "Analiza i obrada podataka",
     ],
